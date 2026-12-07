@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuru Adé — Designer & creative technologist, Accra</title>
+<meta name="description" content="Nuru Adé designs and builds digital products, brands and the occasional strange website from a small studio in Osu, Accra.">
+<meta name="theme-color" content="#EDE9E1">
+<link rel="preload" href="instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23121110' stroke-width='2.5'/%3E%3Cpath d='M3 16a13 13 0 0 0 26 0z' fill='%23121110'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- Preloader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2"/><clipPath id="lc"><circle cx="32" cy="32" r="27"/></clipPath><rect class="loader__fill" x="0" y="64" width="64" height="64" clip-path="url(#lc)" fill="currentColor"/></svg>
+  </div>
+  <div class="loader__count mono"><span class="loader__num">000</span><span class="loader__label">mixing ink</span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__label mono"></span></div>
+
+<!-- Frame UI -->
+<header class="frame">
+  <a href="#top" class="brand" data-cursor="Top">
+    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path class="brand__half" d="M3 16a13 13 0 0 0 26 0z" fill="currentColor"/></svg>
+    <span class="brand__name">Nuru Adé</span>
+  </a>
+  <div class="frame__status mono">
+    <span class="dot-live"></span><span>Booking Feb ’27</span>
+    <span class="frame__sep">/</span>
+    <span>Accra <time class="js-clock">--:--:--</time> GMT</span>
+  </div>
+  <div class="frame__actions">
+    <button class="pill mono js-sound" aria-pressed="false" data-cursor="Sound"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="js-sound-label">Sound off</span></button>
+    <button class="pill pill--solid js-menu" aria-expanded="false" data-cursor="Open">Menu</button>
+  </div>
+</header>
+
+<div class="frame__foot mono" aria-hidden="true">
+  <span class="js-section-num">01</span><span class="frame__track"><span class="js-progress"></span></span><span class="js-section-name">Hello</span>
+</div>
+
+<!-- Menu -->
+<nav class="menu" aria-hidden="true">
+  <div class="menu__inner">
+    <ul class="menu__list">
+      <li><a href="#index" data-cursor="Go"><span class="mono">01</span>Index<sup>08</sup></a></li>
+      <li><a href="#work" data-cursor="Go"><span class="mono">02</span>Selected work<sup>03</sup></a></li>
+      <li><a href="#approach" data-cursor="Go"><span class="mono">03</span>Approach</a></li>
+      <li><a href="#lab" data-cursor="Go"><span class="mono">04</span>After hours<sup>06</sup></a></li>
+      <li><a href="#contact" data-cursor="Go"><span class="mono">05</span>Say hello</a></li>
+    </ul>
+    <div class="menu__side mono">
+      <p>hello@nuruade.studio</p>
+      <p>Studio 4, Oxford St.<br>Osu, Accra</p>
+      <p class="menu__social"><a href="#">Instagram</a><a href="#">Are.na</a><a href="#">GitHub</a><a href="#">Read.cv</a></p>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-section="Hello" data-num="01">
+    <canvas class="hero__field" aria-hidden="true"></canvas>
+    <div class="hero__intro">
+      <p class="eyebrow mono">Designer &amp; creative technologist <span class="muted">— est. 2014</span></p>
+      <p class="hero__lede reveal-lines">I’m Nuru. I design and build digital products, brands and the occasional strange website from a small studio in Osu, Accra. Twelve years in, I still get nervous before every launch.</p>
+    </div>
+    <h1 class="hero__title">
+      <span class="line"><span>Quiet interfaces</span></span>
+      <span class="line"><span>for <em class="js-word">loud</em> ideas.</span></span>
+    </h1>
+    <div class="hero__meta mono">
+      <span>(Scroll)</span>
+      <span class="hero__hold"><span class="hold-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/><circle class="hold-ring__p" cx="18" cy="18" r="16"/></svg></span>Press &amp; hold the sphere</span>
+      <span>Fig. 00 — Ink, 36k dots</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Product design</span><i>✳</i><span><em>Identity systems</em></span><i>✳</i><span>WebGL &amp; shaders</span><i>✳</i><span><em>Design systems</em></span><i>✳</i><span>Creative coding</span><i>✳</i><span><em>Motion</em></span><i>✳</i>
+      <span>Product design</span><i>✳</i><span><em>Identity systems</em></span><i>✳</i><span>WebGL &amp; shaders</span><i>✳</i><span><em>Design systems</em></span><i>✳</i><span>Creative coding</span><i>✳</i><span><em>Motion</em></span><i>✳</i>
+    </div>
+  </div>
+
+  <!-- INDEX -->
+  <section class="index" id="index" data-section="Index" data-num="02">
+    <div class="sec-head">
+      <h2 class="sec-title">Index<sup>08</sup></h2>
+      <p class="sec-note mono">Selected work, 2021–2026.<br>Hover a row. Each cover is drawn live in code.</p>
+    </div>
+    <div class="table" role="list">
+      <div class="table__head mono" aria-hidden="true"><span>No.</span><span>Project</span><span>Client</span><span>Discipline</span><span>Year</span></div>
+      <!-- rows built in JS -->
+    </div>
+    <div class="preview" aria-hidden="true"><canvas></canvas><span class="preview__cap mono"></span></div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="work" id="work" data-section="Selected work" data-num="03">
+    <div class="sec-head">
+      <h2 class="sec-title">Selected <em>work</em><sup>03</sup></h2>
+      <p class="sec-note mono">Three projects I’d happily<br>talk about for an hour.</p>
+    </div>
+
+    <article class="case" style="--c:#2F2BFF">
+      <div class="case__meta">
+        <p class="mono case__no">01 — Halden Bank</p>
+        <h3 class="case__title">A bank that talks like a <em>neighbour.</em></h3>
+        <p class="case__body">Halden’s app had 140 screens and a 2.1 star rating. Most people opened it to check one number. We spent the first month just watching customers use it, then cut it down to 31 screens built around that one number.</p>
+        <dl class="stats">
+          <div><dt class="mono">App rating</dt><dd>4.7<small>★</small></dd></div>
+          <div><dt class="mono">Support tickets</dt><dd>−62<small>%</small></dd></div>
+          <div><dt class="mono">Screens</dt><dd>31<small>/140</small></dd></div>
+        </dl>
+        <p class="mono case__role">Lead product design · 9 months · team of 6</p>
+      </div>
+      <figure class="case__art" data-cursor="Hold">
+        <canvas data-recipe="orb" data-color="#2F2BFF"></canvas>
+        <figcaption class="mono"><span>Fig. 01</span><span>Balance, as a sphere of light</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="case case--flip" style="--c:#FF5A1F">
+      <div class="case__meta">
+        <p class="mono case__no">02 — Kora Radio</p>
+        <h3 class="case__title">A radio station you can <em>see.</em></h3>
+        <p class="case__body">Kora wanted an identity that didn’t sit still. The logo is a live waveform of whatever is on air, so the brand changes with every song, every caller, every awkward silence. It runs on the site, the app and a 6-metre screen in their lobby.</p>
+        <dl class="stats">
+          <div><dt class="mono">First month</dt><dd>1.2<small>M listens</small></dd></div>
+          <div><dt class="mono">Logo states</dt><dd>∞</dd></div>
+          <div><dt class="mono">Cities</dt><dd>3</dd></div>
+        </dl>
+        <p class="mono case__role">Identity, motion &amp; web · 6 months</p>
+      </div>
+      <figure class="case__art" data-cursor="Hold">
+        <canvas data-recipe="waves" data-color="#FF5A1F"></canvas>
+        <figcaption class="mono"><span>Fig. 02</span><span>On air, 21:04 GMT</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="case" style="--c:#0E8F6B">
+      <div class="case__meta">
+        <p class="mono case__no">03 — Field Study</p>
+        <h3 class="case__title">An exhibition you scroll like a <em>darkroom.</em></h3>
+        <p class="case__body">For a photography biennale with no budget for a venue, we built the venue online. Every photograph starts as grain and develops as you scroll toward it. Leave too fast and it fades back out.</p>
+        <dl class="stats">
+          <div><dt class="mono">Avg. visit</dt><dd>11<small>min</small></dd></div>
+          <div><dt class="mono">Artists</dt><dd>48</dd></div>
+          <div><dt class="mono">Awards</dt><dd>4</dd></div>
+        </dl>
+        <p class="mono case__role">Concept, design &amp; WebGL · 4 months</p>
+      </div>
+      <figure class="case__art" data-cursor="Hold">
+        <canvas data-recipe="dune" data-color="#0E8F6B"></canvas>
+        <figcaption class="mono"><span>Fig. 03</span><span>Developing, 40% exposed</span></figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach" data-section="Approach" data-num="04">
+    <p class="eyebrow mono">(Approach)</p>
+    <h2 class="big-quote reveal-lines">Most of my job is <em>deleting</em> things.</h2>
+    <div class="approach__cols">
+      <p class="approach__text">Every project starts with a long list and ends with a short one. I take on four or five clients a year, stay with them from the first sketch to launch day, and write the code myself for the parts that need to feel right.</p>
+      <ol class="steps">
+        <li><span class="mono">01</span><b>Listen</b><p>Two weeks of questions before a single pixel.</p></li>
+        <li><span class="mono">02</span><b>Cut</b><p>Find the one thing. Remove what hides it.</p></li>
+        <li><span class="mono">03</span><b>Make it feel</b><p>Prototype in code until it feels right in the hand.</p></li>
+      </ol>
+    </div>
+
+    <div class="caps">
+      <div class="cap"><h3>Product design<sup>04</sup></h3><ul><li>Research &amp; strategy</li><li>Interaction design</li><li>Design systems</li><li>Prototyping</li></ul></div>
+      <div class="cap"><h3>Brand &amp; identity<sup>04</sup></h3><ul><li>Identity systems</li><li>Motion identity</li><li>Art direction</li><li>Type</li></ul></div>
+      <div class="cap"><h3>Creative development<sup>04</sup></h3><ul><li>WebGL &amp; shaders</li><li>Front-end</li><li>Creative coding</li><li>Generative tools</li></ul></div>
+      <div class="cap"><h3>Teaching<sup>03</sup></h3><ul><li>Team workshops</li><li>Design sprints</li><li>Talks</li></ul></div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section class="lab" id="lab" data-section="After hours" data-num="05">
+    <div class="sec-head">
+      <h2 class="sec-title">After <em>hours</em><sup>06</sup></h2>
+      <p class="sec-note mono">Small experiments I make at night.<br>No clients, no briefs, no reason.</p>
+    </div>
+    <div class="lab__grid">
+      <figure class="tile" data-cursor="Play"><canvas data-lab="ascii"></canvas><figcaption class="mono"><span>No. 31</span><span>Ascii weather</span></figcaption></figure>
+      <figure class="tile" data-cursor="Play"><canvas data-lab="flow"></canvas><figcaption class="mono"><span>No. 28</span><span>Wind, sort of</span></figcaption></figure>
+      <figure class="tile" data-cursor="Play"><canvas data-lab="moire"></canvas><figcaption class="mono"><span>No. 24</span><span>Moiré for two</span></figcaption></figure>
+      <figure class="tile" data-cursor="Play"><canvas data-lab="breath"></canvas><figcaption class="mono"><span>No. 19</span><span>Hold your breath</span></figcaption></figure>
+      <figure class="tile" data-cursor="Play"><canvas data-lab="life"></canvas><figcaption class="mono"><span>No. 12</span><span>Life, again</span></figcaption></figure>
+      <figure class="tile" data-cursor="Play"><canvas data-lab="clock"></canvas><figcaption class="mono"><span>No. 07</span><span>A clock of dots</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section class="words" data-section="Kind words" data-num="06">
+    <blockquote class="testimonial">
+      <p class="reveal-lines">“Nuru asked more questions in the first week than our last agency did in a year. Then deleted half our roadmap. That turned out to be the <em>right call.</em>”</p>
+      <footer class="mono">Efua Owusu — Head of Product, Halden Bank</footer>
+    </blockquote>
+    <div class="awards">
+      <h3 class="mono">Recognition</h3>
+      <ul>
+        <li><span class="mono">2026</span><span>Lumen Awards</span><span>Gold, Interactive</span><span class="mono">Field Study</span></li>
+        <li><span class="mono">2025</span><span>Index Grid Annual</span><span>Identity of the year</span><span class="mono">Kora Radio</span></li>
+        <li><span class="mono">2025</span><span>Type &amp; Motion Prize</span><span>Shortlist</span><span class="mono">Kora Radio</span></li>
+        <li><span class="mono">2024</span><span>West Africa Design Week</span><span>Speaker</span><span class="mono">“Deleting things”</span></li>
+        <li><span class="mono">2023</span><span>Lumen Awards</span><span>Silver, Product</span><span class="mono">Oko Health</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" data-section="Say hello" data-num="07">
+    <p class="eyebrow mono">(Say hello)</p>
+    <h2 class="contact__title">Got something<br><em>worth making?</em></h2>
+    <button class="contact__mail js-copy" data-cursor="Copy" data-mail="hello@nuruade.studio">hello@nuruade.studio<span class="contact__line"></span></button>
+    <p class="contact__note">Booking projects from February 2027. I reply within two days, usually faster.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__row mono">
+      <span>© 2026 Nuru Adé</span>
+      <span class="foot__social"><a href="#" data-cursor="Open">Instagram</a><a href="#" data-cursor="Open">Are.na</a><a href="#" data-cursor="Open">GitHub</a><a href="#" data-cursor="Open">Read.cv</a></span>
+      <span>Set in Instrument Serif, Schibsted Grotesk &amp; JetBrains Mono</span>
+      <a href="#top" data-cursor="Up">Back to top ↑</a>
+    </div>
+    <div class="foot__name" aria-hidden="true"><span>Nuru <em>Adé</em></span></div>
+  </footer>
+</main>
+
+<div class="toast mono" role="status" aria-live="polite"></div>
+<script src="main.js"></script>
+</body>
+</html>
