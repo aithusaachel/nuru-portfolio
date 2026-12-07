@@ -266,7 +266,7 @@
       const narrow = w < 760;
       cell = narrow ? 5 : 6;
       if (narrow) { cx = w * 0.55; cy = h * 0.42; R = Math.min(w * 0.36, h * 0.2); }
-      else { cx = w * 0.63; cy = h * 0.44; R = Math.min(w, h) * 0.3; }
+      else { R = Math.min(w * 0.3, h * 0.3, (h - 220) / 2.5); cx = w * 0.63; cy = Math.max(h * 0.44, R + 96); }
     }
     layout();
     addEventListener('resize', layout);
