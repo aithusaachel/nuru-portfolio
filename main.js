@@ -1,4 +1,4 @@
-/* Nuru Adé — portfolio. Hand-written, no dependencies. */
+/* Nuru Adé. Plain JavaScript, no libraries. */
 (() => {
   'use strict';
 
@@ -10,9 +10,8 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
-  const PAPER = '#EDE9E1';
-  const INK = '#121110';
-  const ACCENT = '#2F2BFF';
+  const FG = '#E9E6DF';
+  const ACCENT = '#E9E6DF';
 
   /* ───────────── Maths helpers: ordered dithering + value noise ───────────── */
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
@@ -76,7 +75,7 @@
         const x = c.getContext('2d');
         x.fillStyle = '#000'; x.fillRect(0, 0, 200, 150);
         x.fillStyle = '#fff';
-        x.font = 'italic 150px "Instrument Serif", serif';
+        x.font = '600 128px "Familjen Grotesk", sans-serif';
         x.textAlign = 'center'; x.textBaseline = 'middle';
         x.fillText('Aa', 100, 82);
         data = x.getImageData(0, 0, 200, 150).data;
@@ -170,15 +169,16 @@
     },
   };
 
+
   const PROJECTS = [
-    { name: 'Halden Bank', client: 'Halden Co-operative', disc: 'Product design', year: 2026, color: '#2F2BFF', recipe: 'orb' },
-    { name: 'Kora Radio', client: 'Kora Media Group', disc: 'Identity, motion, web', year: 2025, color: '#FF5A1F', recipe: 'waves' },
-    { name: 'Field Study', client: 'Accra Photo Biennale', disc: 'Experience, WebGL', year: 2025, color: '#0E8F6B', recipe: 'dune' },
-    { name: 'Mono Atlas', client: 'Mono Travel', disc: 'Product, maps', year: 2024, color: '#1C1B19', recipe: 'rings' },
-    { name: 'Saltwork', client: 'Saltwork Skincare', disc: 'E-commerce, 3D', year: 2024, color: '#B8862B', recipe: 'pill' },
-    { name: 'Oko Health', client: 'Oko Clinics', disc: 'Product, design system', year: 2023, color: '#00849B', recipe: 'grid' },
-    { name: 'Paper Moon', client: 'Paper Moon Records', disc: 'Identity, packaging', year: 2022, color: '#6B45F0', recipe: 'moon' },
-    { name: 'Tessellate', client: 'Self-initiated', disc: 'Generative type tool', year: 2021, color: '#C93465', recipe: 'type' },
+    { name: 'Halden Bank', client: 'Halden Co-operative', what: 'App redesign', year: 2026, color: '#0B5CAD', recipe: 'orb' },
+    { name: 'Kora Radio', client: 'Kora Media', what: 'Identity and website', year: 2025, color: '#E4521B', recipe: 'waves' },
+    { name: 'Field Study', client: 'Accra Photo Biennale', what: 'Online exhibition', year: 2025, color: '#0E7A5C', recipe: 'dune' },
+    { name: 'Mono Atlas', client: 'Mono Travel', what: 'Maps for a travel app', year: 2024, color: '#2B2A27', recipe: 'rings' },
+    { name: 'Saltwork', client: 'Saltwork Skincare', what: 'Shop and product renders', year: 2024, color: '#A97A22', recipe: 'pill' },
+    { name: 'Oko Health', client: 'Oko Clinics', what: 'Booking system', year: 2023, color: '#007C8F', recipe: 'grid' },
+    { name: 'Paper Moon', client: 'Paper Moon Records', what: 'Label identity and sleeves', year: 2022, color: '#B2392B', recipe: 'moon' },
+    { name: 'Tessellate', client: 'My own', what: 'A tool for drawing type', year: 2021, color: '#C93465', recipe: 'type' },
   ];
 
   /* ───────────── Render loop registry (only visible things animate) ───────────── */
@@ -247,75 +247,42 @@
     },
   };
 
-  /* ───────────── Cursor ───────────── */
-  const cursor = $('.cursor');
-  const cursorLabel = $('.cursor__label');
-  const mouse = { x: innerWidth / 2, y: innerHeight / 2, cx: innerWidth / 2, cy: innerHeight / 2, moved: false };
-  let forcedLabel = null;
 
-  function setCursorLabel(text) {
-    if (text) { cursorLabel.textContent = text; cursor.classList.add('is-label'); }
-    else cursor.classList.remove('is-label');
-  }
-
-  addEventListener('pointermove', e => {
-    mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true;
-    if (forcedLabel !== null) return;
-    const t = e.target.closest && e.target.closest('[data-cursor]');
-    setCursorLabel(t ? t.dataset.cursor : '');
-  }, { passive: true });
-  addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-  addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-  document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
-  document.addEventListener('mouseenter', () => cursor.classList.remove('is-hidden'));
-
-  function updateCursor() {
-    mouse.cx = lerp(mouse.cx, mouse.x, 0.22);
-    mouse.cy = lerp(mouse.cy, mouse.y, 0.22);
-    cursor.style.transform = `translate3d(${mouse.cx}px, ${mouse.cy}px, 0)`;
-  }
-
-  /* ───────────── Hero: a sphere made of ink dots ───────────── */
+  /* ───────────── Hero: a ball made of dots ───────────── */
   function initHero() {
-    const canvas = $('.hero__field');
+    const canvas = $('.hero__ball');
     const hero = $('.hero');
-    const ring = $('.hold-ring__p');
-    const wordEl = $('.js-word');
-    const WORDS = ['loud', 'odd', 'brave', 'tender', 'stubborn', 'tiny'];
-    let wordIndex = 0;
-    let ctx, w, h, cell;
-    let cx, cy, R;
+    const hint = $('.js-hint');
+    let ctx, w, h, cell, cx, cy, R;
     const light = { x: 0.6, y: -0.55 };
-    let spin = 0, spinVel = 0.25;
-    let charge = 0, holding = false;
+    let spin = 0, spinVel = 0.25, charge = 0, holding = false;
     const ripples = [];
-    let local = { x: -999, y: -999 };
+    const local = { x: -999, y: -999 };
+    let colorIndex = -1;          // -1 = plain
+    let base = FG, target = FG;
 
     function layout() {
       ({ ctx, w, h } = fitCanvas(canvas));
       const narrow = w < 760;
       cell = narrow ? 5 : 6;
-      if (narrow) { cx = w * 0.56; cy = h * 0.53; R = Math.min(w * 0.3, h * 0.14); }
-      else { cx = w * 0.7; cy = h * 0.44; R = Math.min(w, h) * 0.26; }
+      if (narrow) { cx = w * 0.55; cy = h * 0.42; R = Math.min(w * 0.36, h * 0.2); }
+      else { cx = w * 0.63; cy = h * 0.44; R = Math.min(w, h) * 0.3; }
     }
     layout();
     addEventListener('resize', layout);
 
-    const inSphere = (x, y) => Math.hypot(x - cx, y - cy) < R * 1.12;
+    const inBall = (x, y) => Math.hypot(x - cx, y - cy) < R * 1.12;
+    const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
     canvas.addEventListener('pointermove', e => {
-      const r = canvas.getBoundingClientRect();
-      local.x = e.clientX - r.left; local.y = e.clientY - r.top;
-      if (!holding) {
-        forcedLabel = inSphere(local.x, local.y) ? 'Hold' : null;
-        if (forcedLabel) setCursorLabel(forcedLabel);
-      }
+      [local.x, local.y] = pos(e);
+      canvas.style.cursor = inBall(local.x, local.y) ? 'pointer' : '';
     });
-    canvas.addEventListener('pointerleave', () => { local.x = local.y = -999; forcedLabel = null; setCursorLabel(''); });
+    canvas.addEventListener('pointerleave', () => { local.x = local.y = -999; });
     canvas.addEventListener('pointerdown', e => {
-      const r = canvas.getBoundingClientRect();
-      if (!inSphere(e.clientX - r.left, e.clientY - r.top)) return;
-      holding = true; forcedLabel = '…'; setCursorLabel('…');
+      const [x, y] = pos(e);
+      if (!inBall(x, y)) return;
+      holding = true;
       Sound.holdStart();
     });
     const release = () => {
@@ -326,21 +293,15 @@
       if (burst) {
         ripples.push({ age: 0, power: charge });
         spinVel += 4 * charge;
-        swapWord();
+        colorIndex = (colorIndex + 1) % (PROJECTS.length + 1);
+        if (colorIndex === PROJECTS.length) { target = FG; hint.textContent = 'Back to plain'; }
+        else { target = PROJECTS[colorIndex].color; hint.textContent = `${PROJECTS[colorIndex].name} colour. Again?`; }
       }
-      forcedLabel = null; setCursorLabel(inSphere(local.x, local.y) ? 'Hold' : '');
     };
     addEventListener('pointerup', release);
     addEventListener('pointercancel', release);
 
-    function swapWord() {
-      wordIndex = (wordIndex + 1) % WORDS.length;
-      wordEl.classList.add('is-swap');
-      setTimeout(() => { wordEl.textContent = WORDS[wordIndex]; wordEl.classList.remove('is-swap'); }, 320);
-    }
-
     function draw(dt, t) {
-      // light follows the cursor, or wanders on its own
       let tx, ty;
       if (local.x > -999) {
         const dx = local.x - cx, dy = local.y - cy;
@@ -353,26 +314,24 @@
       const lz = Math.sqrt(Math.max(0.12, 1 - light.x * light.x - light.y * light.y));
 
       charge = holding ? Math.min(1, charge + dt / 1.3) : Math.max(0, charge - dt * 1.8);
-      ring.style.strokeDashoffset = (100.5 * (1 - charge)).toFixed(1);
       Sound.holdUpdate(charge);
       spinVel = lerp(spinVel, 0.25 + charge * 2.2, 0.04);
       spin += spinVel * dt;
-
       for (let i = ripples.length - 1; i >= 0; i--) { ripples[i].age += dt; if (ripples[i].age > 1.8) ripples.splice(i, 1); }
 
       const shake = charge * charge * 3.5;
       const ccx = cx + (Math.random() - 0.5) * shake, ccy = cy + (Math.random() - 0.5) * shake;
-      const RR = R * (1 + 0.16 * charge + 0.015 * Math.sin(t * 1.3));
+      const RR = R * (1 + 0.14 * charge + 0.012 * Math.sin(t * 1.3));
       const lx = light.x, ly = light.y;
       const sx = ccx - lx * RR * 0.7, sy = ccy + RR * 1.1;
-      const shRx = RR * 0.95, shRy = RR * 0.13;
+      const shRx = RR * 0.95, shRy = RR * 0.12;
 
       ctx.clearRect(0, 0, w, h);
-
       const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
-      const s = cell * 0.6, off = (cell - s) / 2;
+      const s = cell * 0.58, off = (cell - s) / 2;
       const haloR = 70;
 
+      // On a dark page a dot means light, so density follows brightness.
       ctx.beginPath();
       for (let j = 0; j < rows; j++) {
         const py = j * cell + cell / 2;
@@ -382,43 +341,34 @@
           const dx = (px - ccx) / RR, dy = (py - ccy) / RR;
           const d2 = dx * dx + dy * dy;
           let dens = 0;
-
           if (d2 < 1) {
             const z = Math.sqrt(1 - d2);
             const lam = Math.max(0, dx * lx + dy * ly + z * lz);
-            const spec = Math.pow(lam, 28);
-            dens = (1 - lam) * 0.94 + 0.05 - spec * 0.6;
+            dens = lam * 0.92 + 0.04 + Math.pow(lam, 30) * 0.5;
             const lon = Math.atan2(dx, z) + spin;
             const lat = Math.asin(clamp(dy, -1, 1));
-            if (Math.abs(Math.sin(lon * 4)) < 0.045 || Math.abs(Math.sin(lat * 5)) < 0.03) dens += 0.38 * lam;
+            if (Math.abs(Math.sin(lon * 4)) < 0.045 || Math.abs(Math.sin(lat * 5)) < 0.03) dens *= 0.35;
           } else {
-            // cast shadow
             const ex = (px - sx) / shRx, ey = (py - sy) / shRy;
             const e2 = ex * ex + ey * ey;
-            if (e2 < 1) dens = (1 - e2) * 0.55;
-            // rim glow
-            const d = Math.sqrt(d2);
-            if (d < 1.08) dens = Math.max(dens, (1.08 - d) * 3.2 * Math.max(0, -(dx * lx + dy * ly)) / d);
+            if (e2 < 1) dens = (1 - e2) * 0.16;
           }
-
           for (let r = 0; r < ripples.length; r++) {
             const rp = ripples[r];
             const rad = (1 + rp.age * 2.1) * R;
-            const dist = Math.hypot(px - cx, py - cy);
-            const k = (dist - rad) / (R * 0.12);
-            dens += Math.exp(-k * k) * (1 - rp.age / 1.8) * 0.8 * (0.5 + rp.power);
+            const k = (Math.hypot(px - cx, py - cy) - rad) / (R * 0.1);
+            dens += Math.exp(-k * k) * (1 - rp.age / 1.8) * 0.7 * (0.5 + rp.power);
           }
-
           if (local.x > -999) {
             const hx = px - local.x, hy = py - local.y;
             const hd = hx * hx + hy * hy;
-            if (hd < haloR * haloR * 4) dens += Math.exp(-hd / (haloR * haloR)) * 0.22;
+            if (hd < haloR * haloR * 4) dens += Math.exp(-hd / (haloR * haloR)) * 0.16;
           }
-
           if (dens > BAYER[brow + (i & 3)]) ctx.rect(px - cell / 2 + off, py - cell / 2 + off, s, s);
         }
       }
-      ctx.fillStyle = charge > 0.01 ? mix(INK, ACCENT, Math.min(1, charge * 1.4)) : INK;
+      base = target;
+      ctx.fillStyle = base;
       ctx.fill();
     }
 
@@ -426,79 +376,71 @@
     register(hero, draw);
   }
 
-  /* ───────────── Index table + floating preview ───────────── */
-  function initIndex() {
-    const table = $('.table');
-    PROJECTS.forEach((p, i) => {
+  /* ───────────── Work list with a cover that follows the pointer ───────────── */
+  function initList() {
+    const list = $('.js-list');
+    const rows = PROJECTS.map((p, i) => {
       const row = document.createElement('a');
       row.className = 'row';
-      row.href = '#work';
-      row.setAttribute('role', 'listitem');
-      row.dataset.cursor = 'View';
-      row.style.setProperty('--row-c', p.color);
-      row.innerHTML = `<span class="row__no mono">${String(i + 1).padStart(2, '0')}</span>
-        <span class="row__name">${p.name}</span>
-        <span class="row__client">${p.client}</span>
-        <span class="row__disc">${p.disc}</span>
-        <span class="row__year mono">${p.year}</span>`;
-      row.addEventListener('pointerenter', () => { if (finePointer) setActive(i); Sound.blip(196 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][i] / 12), 0.12); });
-      table.appendChild(row);
+      row.href = ['#halden', '#kora', '#field-study'][i] || '#work';
+      row.innerHTML = `<span class="row__name"></span><span class="row__client"></span><span class="row__what"></span><span class="row__year"></span>`;
+      row.querySelector('.row__name').textContent = p.name;
+      row.querySelector('.row__client').textContent = p.client;
+      row.querySelector('.row__what').textContent = p.what;
+      row.querySelector('.row__year').textContent = p.year;
+      list.appendChild(row);
+      return row;
+    });
+    if (!finePointer) return;
+
+    const peek = $('.peek');
+    const canvas = $('canvas', peek);
+    let ctx, w, h, active = -1;
+    const size = () => ({ ctx, w, h } = fitCanvas(canvas));
+    size(); addEventListener('resize', size);
+    const mouse = { x: 0, y: 0 };
+    addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+
+    rows.forEach((row, i) => row.addEventListener('pointerenter', () => {
+      active = i;
+      rows.forEach(r => r.classList.toggle('is-on', r === row));
+      list.classList.add('is-hover');
+      peek.classList.add('is-on');
+      Sound.blip(196 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][i] / 12), 0.12);
+    }));
+    list.addEventListener('pointerleave', () => {
+      active = -1; list.classList.remove('is-hover'); peek.classList.remove('is-on');
+      rows.forEach(r => r.classList.remove('is-on'));
     });
 
-    if (!finePointer) return;
-    const preview = $('.preview');
-    const cap = $('.preview__cap');
-    const canvas = $('canvas', preview);
-    let active = -1, on = false;
-    let ctx, w, h;
-    const pos = { x: 0, y: 0, s: 0.6, r: 0 };
-    let px = 0;
-
-    function setActive(i) {
-      active = i; on = true;
-      table.classList.add('is-hovering');
-      preview.classList.add('is-on');
-      cap.textContent = `${PROJECTS[i].name} — ${PROJECTS[i].year}`;
-    }
-    table.addEventListener('pointerleave', () => { on = false; table.classList.remove('is-hovering'); preview.classList.remove('is-on'); });
-
-    function size() { ({ ctx, w, h } = fitCanvas(canvas)); }
-    size(); addEventListener('resize', size);
-
-    const idx = $('.index');
-    register(idx, (dt, t) => {
-      const vx = mouse.x - px; px = mouse.x;
-      pos.x = lerp(pos.x, mouse.x + 40, 0.14);
-      pos.y = lerp(pos.y, mouse.y, 0.14);
-      pos.s = lerp(pos.s, on ? 1 : 0.6, 0.12);
-      pos.r = lerp(pos.r, clamp(vx * 0.25, -8, 8), 0.1);
-      preview.style.transform = `translate(${pos.x}px, ${pos.y}px) translate(-15%, -50%) rotate(${pos.r}deg) scale(${pos.s})`;
-      if (active < 0 || !on) return;
+    register($('.work'), (dt, t) => {
+      const x = Math.min(mouse.x + 24, innerWidth - w - 12);
+      peek.style.transform = `translate(${x}px, ${mouse.y - h / 2}px)`;
+      if (active < 0) return;
       const p = PROJECTS[active];
       ctx.fillStyle = p.color; ctx.fillRect(0, 0, w, h);
-      dither(ctx, w, h, 4, (u, v) => RECIPES[p.recipe](u, v, t, w / h, 0), PAPER);
+      dither(ctx, w, h, 4, (u, v) => RECIPES[p.recipe](u, v, t, w / h, 0), FG);
     });
   }
 
-  /* ───────────── Case study artworks ───────────── */
+  /* ───────────── Case artwork: hold to speed it up ───────────── */
   function initCases() {
-    $$('.case__art').forEach(fig => {
-      const canvas = $('canvas', fig);
+    $$('.case__art').forEach(canvas => {
       const recipe = RECIPES[canvas.dataset.recipe];
       const color = canvas.dataset.color;
       let ctx, w, h, t = Math.random() * 10, k = 0, hold = false;
       const size = () => ({ ctx, w, h } = fitCanvas(canvas));
       size(); addEventListener('resize', size);
-      fig.addEventListener('pointerdown', () => { hold = true; Sound.blip(330, 0.2); });
+      canvas.addEventListener('pointerdown', () => { hold = true; Sound.blip(330, 0.2); });
       addEventListener('pointerup', () => { hold = false; });
       const draw = dt => {
         k = lerp(k, hold ? 1 : 0, 0.06);
         t += dt * (1 + k * 3);
         ctx.fillStyle = color; ctx.fillRect(0, 0, w, h);
-        dither(ctx, w, h, w < 500 ? 4 : 5, (u, v) => recipe(u, v, t, w / h, k), PAPER);
+        dither(ctx, w, h, w < 500 ? 4 : 5, (u, v) => recipe(u, v, t, w / h, k), FG);
       };
       if (reduced) { draw(0); return; }
-      register(fig, draw);
+      register(canvas, draw);
     });
   }
 
@@ -514,7 +456,7 @@
       const size = 11;
       return (dt, t, m) => {
         ctx.fillStyle = '#0B0A09'; ctx.fillRect(0, 0, w, h);
-        ctx.font = `${size}px "JetBrains Mono", monospace`;
+        ctx.font = `${size}px ui-monospace, Menlo, Consolas, monospace`;
         ctx.textBaseline = 'top';
         const cols = Math.floor(w / (size * 0.62)), rows = Math.floor(h / size);
         for (let j = 0; j < rows; j++) {
@@ -543,7 +485,6 @@
           if (p.x < 0 || p.x > w || p.y < 0 || p.y > h || Math.random() < 0.004) { p.x = Math.random() * w; p.y = Math.random() * h; }
           ctx.fillRect(p.x, p.y, 1.2, 1.2);
         }
-        ctx.fillStyle = ACCENT; ctx.fillRect(w - 14, 10, 4, 4);
       };
     },
     moire(ctx, w, h) {
@@ -569,7 +510,7 @@
           return d < R ? 0.15 + (1 - d / R) * 0.85 : Math.exp(-(d - R) / 14) * 0.5;
         }, ACCENT, 0.7);
         ctx.fillStyle = 'rgba(237,233,225,.8)';
-        ctx.font = 'italic 26px "Instrument Serif", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '500 22px "Familjen Grotesk", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(Math.cos(t * (m.in ? 0.5 : 0.9)) > 0 ? 'in' : 'out', w / 2, h / 2);
         ctx.textAlign = 'start';
       };
@@ -626,9 +567,6 @@
           }
           x0 += (cw + 1) * cell;
         }
-        ctx.fillStyle = 'rgba(237,233,225,.4)';
-        ctx.font = '10px "JetBrains Mono", monospace';
-        ctx.fillText('ACCRA · GMT', 12, h - 14);
       };
     },
   };
@@ -654,180 +592,39 @@
     });
   }
 
-  /* ───────────── Text: split into lines for the reveal ───────────── */
-  function splitLines(el) {
-    const original = el.innerHTML;
-    const frag = document.createDocumentFragment();
-    const pushWords = (text, wrapTag) => {
-      text.split(/(\s+)/).forEach(p => {
-        if (!p) return;
-        if (/^\s+$/.test(p)) { frag.append(' '); return; }
-        const s = document.createElement('span');
-        s.className = 'w'; s.style.display = 'inline-block';
-        if (wrapTag) { const e = document.createElement(wrapTag); e.textContent = p; s.append(e); }
-        else s.textContent = p;
-        frag.append(s);
-      });
-    };
-    [...el.childNodes].forEach(n => {
-      if (n.nodeType === 3) pushWords(n.textContent);
-      else if (n.nodeName === 'BR') frag.append(document.createElement('br'));
-      else pushWords(n.textContent, n.nodeName.toLowerCase());
-    });
-    el.innerHTML = ''; el.append(frag);
-    const lines = []; let top = null;
-    $$('.w', el).forEach(w => {
-      const t = w.offsetTop;
-      if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; }
-      lines[lines.length - 1].push(w);
-    });
-    el.innerHTML = '';
-    lines.forEach((ws, i) => {
-      const rl = document.createElement('span'); rl.className = 'rl';
-      const inner = document.createElement('span'); inner.style.transitionDelay = `${i * 0.08}s`;
-      ws.forEach((w, k) => { if (k) inner.append(' '); inner.append(...w.childNodes); });
-      rl.append(inner); el.append(rl);
-    });
-    el._restore = () => { el.innerHTML = original; };
-    el._lines = lines.length;
-  }
 
-  function initReveals() {
-    $$('.sec-head, .case__meta, .approach__cols, .cap, .tile, .awards, .contact__title, .contact__mail, .contact__note, .table__head, .testimonial footer, .eyebrow:not(.hero .eyebrow)')
-      .forEach(el => el.classList.add('fade-up'));
-    $$('.cap').forEach((el, i) => el.style.transitionDelay = `${i * 0.08}s`);
-    $$('.tile').forEach((el, i) => el.style.transitionDelay = `${(i % 3) * 0.08}s`);
-    $$('.reveal-lines').forEach(splitLines);
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        el.classList.add('is-in');
-        io.unobserve(el);
-        if (el._restore) setTimeout(el._restore, 1400 + el._lines * 80);
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    $$('.fade-up, .reveal-lines, .case__art').forEach(el => io.observe(el));
-
-    // index rows slide in
-    const rows = $$('.row');
-    rows.forEach((r, i) => { r.classList.add('fade-up'); r.style.transitionDelay = `${i * 0.05}s`; io.observe(r); });
-    setTimeout(() => rows.forEach(r => r.style.transitionDelay = ''), 3000);
-  }
-
-  /* ───────────── Frame: clock, section label, progress, dark mode ───────────── */
-  function initFrame() {
+  /* ───────────── Small things: clock, sound, copy email ───────────── */
+  function initBits() {
     const clock = $('.js-clock');
-    const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Accra', hour12: false }); };
-    tick(); setInterval(tick, 1000);
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Accra', hour: '2-digit', minute: '2-digit' }); };
+    tick(); setInterval(tick, 10000);
 
-    const num = $('.js-section-num'), name = $('.js-section-name'), foot = $('.frame__foot');
-    const prog = $('.js-progress');
-    const sections = $$('[data-section]');
-    const lab = $('.lab');
-    let current = null;
-
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      prog.style.transform = `scaleX(${clamp(scrollY / max, 0, 1)})`;
-      const mid = innerHeight * 0.5;
-      let found = sections[0];
-      for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top <= mid) found = s; }
-      if (found !== current) {
-        current = found;
-        foot.classList.add('is-swapping');
-        setTimeout(() => { num.textContent = found.dataset.num; name.textContent = found.dataset.section; foot.classList.remove('is-swapping'); }, 220);
-      }
-      const lr = lab.getBoundingClientRect();
-      document.body.classList.toggle('on-dark', lr.top < 44 && lr.bottom > 44);
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // menu
-    const menu = $('.menu'), btn = $('.js-menu');
-    const setMenu = open => {
-      menu.classList.toggle('is-open', open);
-      menu.setAttribute('aria-hidden', String(!open));
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Close' : 'Menu';
-      btn.dataset.cursor = open ? 'Close' : 'Open';
-      document.body.classList.toggle('menu-open', open);
-      Sound.blip(open ? 440 : 330, 0.12);
-    };
-    btn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-    $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
-    addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false); });
-
-    // sound
-    const sbtn = $('.js-sound'), slabel = $('.js-sound-label');
+    const sbtn = $('.js-sound');
     sbtn.addEventListener('click', () => {
       Sound.toggle();
       sbtn.setAttribute('aria-pressed', String(Sound.on));
-      slabel.textContent = Sound.on ? 'Sound on' : 'Sound off';
+      sbtn.textContent = Sound.on ? 'Sound on' : 'Sound off';
     });
 
-    // copy email
-    const toast = $('.toast');
+    const note = $('.js-copied');
     let tt;
-    const showToast = msg => { toast.textContent = msg; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 2200); };
     $('.js-copy').addEventListener('click', async e => {
       const mail = e.currentTarget.dataset.mail;
-      try { await navigator.clipboard.writeText(mail); showToast('Copied. Talk soon.'); }
-      catch { showToast(mail); }
-      Sound.blip(784, 0.2);
+      try { await navigator.clipboard.writeText(mail); note.textContent = 'Copied to your clipboard.'; }
+      catch { note.textContent = 'Copy didn’t work here, sorry. The address is ' + mail + '.'; }
+      clearTimeout(tt); tt = setTimeout(() => { note.textContent = ''; }, 3000);
     });
   }
 
-  /* ───────────── Footer wordmark: fill the full width ───────────── */
-  function fitFooter() {
-    const wrap = $('.foot__name'), span = $('span', wrap);
-    span.style.fontSize = '100px';
-    const ratio = wrap.clientWidth / span.getBoundingClientRect().width;
-    span.style.fontSize = `${100 * ratio * 0.97}px`;
-  }
-
-  /* ───────────── Loader ───────────── */
-  function runLoader(done) {
-    const numEl = $('.loader__num'), fill = $('.loader__fill'), label = $('.loader__label');
-    const labels = ['mixing ink', 'warming the paper', 'placing 36,000 dots', 'almost'];
-    const start = performance.now();
-    const minTime = reduced ? 200 : 1500;
-    let fontsReady = false;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fontsReady = true; });
-    const step = now => {
-      const p = clamp((now - start) / minTime, 0, fontsReady ? 1 : 0.9);
-      const e = 1 - Math.pow(1 - p, 3);
-      numEl.textContent = String(Math.round(e * 100)).padStart(3, '0');
-      fill.setAttribute('y', String(64 - 64 * e));
-      label.textContent = labels[Math.min(labels.length - 1, Math.floor(e * labels.length))];
-      if (p < 1) requestAnimationFrame(step);
-      else setTimeout(done, 150);
-    };
-    requestAnimationFrame(step);
-  }
-
-  /* ───────────── Boot ───────────── */
   function boot() {
-    initFrame();
+    initBits();
     initHero();
-    initIndex();
+    initList();
     initCases();
     initLab();
-    if (finePointer) register(document.body, updateCursor);
     requestAnimationFrame(loop);
-
-    runLoader(() => {
-      document.body.classList.add('is-loaded');
-      setTimeout(() => document.body.classList.remove('is-loading'), 900);
-      fitFooter();
-      typeMask.build();
-      initReveals();
-    });
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fitFooter, 120); });
+    if (document.fonts) document.fonts.ready.then(() => typeMask.build());
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

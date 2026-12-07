@@ -1,5 +1,7 @@
-# Nuru Adé — portfolio
+# Nuru Adé
 
-A test portfolio for a fictional designer. Plain HTML, CSS and JavaScript, no build step and no dependencies. Fonts are self-hosted (SIL Open Font License).
+Portfolio site for a made-up designer in Accra, built as a test. Plain HTML, CSS and JavaScript with no build step.
 
-The hero sphere, project covers and "After hours" experiments are all drawn live on canvas with ordered dithering.
+The ball at the top, the project covers and the night experiments are drawn on canvas with ordered dithering. Type is Familjen Grotesk (SIL Open Font License), self-hosted.
+
+The older font files in this repo are no longer used and can be deleted.
